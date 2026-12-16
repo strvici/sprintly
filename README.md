@@ -16,8 +16,10 @@ Ohne `.env` läuft die App im **lokalen Modus** (kein Login, Daten nur in diesem
 1. Konto auf https://supabase.com anlegen → **New project** (Region: Frankfurt).
 2. **SQL Editor → New query**: Inhalt von `supabase/schema.sql` einfügen → **Run**.
 3. **Project Settings → API**: `Project URL` und `anon public` Key kopieren.
-4. **Authentication → Providers → Email**: „Confirm email“ ausschalten (einfacher für Einzelnutzung).
-5. Nach deiner ersten Registrierung in der App: **Authentication → Sign In / Providers → „Allow new users to sign up“ ausschalten**, damit sich niemand sonst registrieren kann.
+4. **Dein Konto anlegen:** Die App hat bewusst keine Registrierung. Lege dich im Dashboard an:
+   **Authentication → Users → Add user → Create new user** (E-Mail + Passwort, „Auto Confirm User“ anhaken).
+5. **Registrierung serverseitig sperren:** **Authentication → Sign In / Providers → „Allow new users to sign up“ ausschalten** (Save).
+   Danach kann niemand mehr über die Auth-API ein Konto erstellen; deine Anmeldung funktioniert weiter.
 
 ### 2. Konfiguration
 ```bash
