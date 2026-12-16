@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: #e5484d;
+  --color-ok: #30a46c;
+}
+:root {
+  --bg: #fafaf9; --surface: #ffffff; --hover: #f1f0ef; --line: #e7e5e4;
+  --fg: #1c1917; --muted: #78716c; --accent: #5b5bd6; --accent-soft: #ececfb;
+}
+.dark {
+  --bg: #0f0f11; --surface: #17171a; --hover: #202024; --line: #2a2a2f;
+  --fg: #ededef; --muted: #8b8d98; --accent: #7c7cf0; --accent-soft: #23233f;
+}
+html, body, #root { height: 100%; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px;
+  -webkit-font-smoothing: antialiased; letter-spacing: -0.006em; overscroll-behavior: none;
+}
+* { -webkit-tap-highlight-color: transparent; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 h-9 text-[13px] font-medium transition hover:bg-hover active:scale-[.98] disabled:opacity-50; }
+  .btn-primary { @apply border-transparent bg-accent text-white hover:opacity-90 hover:bg-accent; }
+  .btn-ghost { @apply border-transparent bg-transparent hover:bg-hover; }
+  .btn-danger { @apply text-danger; }
+  .input { @apply w-full rounded-lg border border-line bg-surface px-3 h-9 text-[14px] outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20; }
+  textarea.input { @apply h-auto py-2; }
+  .card { @apply rounded-xl border border-line bg-surface; }
+  .label { @apply mb-1 block text-[11px] font-medium uppercase tracking-wide text-muted; }
+  .chip { @apply inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium; }
+  .h-page { @apply text-xl font-semibold tracking-tight; }
+}
+@keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.98) } to { opacity: 1; transform: none } }
+@keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+.anim-pop { animation: pop .18s ease-out; }
+.anim-fade { animation: fade .15s ease-out; }
+.safe-b { padding-bottom: env(safe-area-inset-bottom); }
+.safe-t { padding-top: env(safe-area-inset-top); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
