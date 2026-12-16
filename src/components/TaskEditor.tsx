@@ -21,8 +21,9 @@ export default function TaskEditor() {
   // Entwurf initialisieren
   useEffect(() => {
     if (!editor) return
+    if (draft) return // nur einmal initialisieren, sonst wird jede Eingabe überschrieben
     if (editor.id === null) setDraft({ title: '', description: '', priority: 'medium', status: 'todo', tags: [], recurrence: null, ...editor.defaults })
-    else if (existing && !draft) setDraft(existing)
+    else if (existing) setDraft(existing)
   }, [editor, existing, draft])
 
   const isNew = editor?.id === null
